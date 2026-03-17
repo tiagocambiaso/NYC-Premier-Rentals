@@ -1,0 +1,374 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    list-style: none;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+}
+
+.hero-split {
+    display: flex;     /* Esto pone los div uno al lado del otro */
+    height: 100vh;            /* Esto hace que ocupe TODA la pantalla de alto */
+    flex-wrap: wrap;    /* Si la pantalla es muy chica (celu), el de la derecha baja */
+}
+
+.hero-content{
+    display: flex;
+    flex-direction: column; /* Para que el texto y el botón estén uno debajo del otro */
+    padding: 0 10%;
+    justify-content: center
+}
+
+.hero-content h1 {
+    font-size: 3em;
+    font-family: sans-serif;
+    margin-bottom: 20px;
+    line-height: 1.1; /* Esto hace que el texto tenga un poco más de espacio entre líneas, para que no se vea tan amontonado */
+}
+
+.hero-content p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 30px;
+    line-height: 1.6; /* Esto hace que el texto tenga un poco más de espacio entre líneas, para que no se vea tan amontonado */
+    font-family: sans-serif;
+    
+}
+
+.cta-button {
+    background-color: #000;
+    color: #fff;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    display: inline-block;
+    width: fit-content; /* Esto hace que el botón solo sea tan ancho como su texto */
+    text-align: center;
+    
+}
+
+.hero-content, .hero-image {
+    flex: 1;            /* Mitad y mitad */
+    min-width: 400px;   /* Si el navegador mide menos de 800px, se apilan */
+}
+
+.hero-image {
+    background-image: url('manhattan-skyline-cityscape-brooklyn-bridge-city-lights-new-3840x2160-4251.jpg');
+    background-size: cover;    /* Clave: ajusta la foto para que llene el div sin deformarse */
+    background-position: center;
+}
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    position: absolute; /* <--- Esto hace que el menú "flote" */
+    width: 100%;        /* <--- Necesario porque absolute achica la caja */
+    z-index: 10;        /* <--- Para que esté SIEMPRE por encima de la foto */
+} 
+
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+/* Esto cambia el color del logo y los links en la versión PC */
+nav a, .nav-links a {
+    color: white; 
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+/* Un efecto para cuando pasás el mouse por los links */
+.nav-links a:hover {
+    color: #ccc; /* Un gris clarito */
+}
+
+/* El logo se queda negro porque está sobre blanco */
+.logo a {
+    color: #000;
+}
+
+/* Los links de la derecha se ponen blancos porque están sobre la foto */
+.nav-links a {
+    color: white;
+    text-shadow: 1px 1px 4px rgba(0,0,0,0.5); /* Sombra para que se lean perfecto */
+}
+
+.listings-section {
+    padding: 80px 10%;
+    background-color: #f9f9f9;
+}
+
+.listings-section h2 {
+    font-size: 2rem;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+/* ACÁ ESTÁ EL GRID */
+.listings-grid {
+    display: grid;
+    /* Esto dice: "creá columnas de mínimo 300px, y si no entran, pasalas abajo" */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; /* Espacio entre tarjetas */
+}
+
+.card {
+    background: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.card-info {
+    padding: 20px;
+}
+
+.card-info h3 { margin-bottom: 10px; }
+.card-info p { color: #777; margin-bottom: 15px; }
+
+.price {
+    font-weight: bold;
+    color: #000;
+    font-size: 1.2rem;
+}
+
+
+footer {
+    background-color: #1a1a1a; /* Un gris casi negro, muy pro */
+    color: white;
+    padding: 60px 10% 20px; /* Mucho espacio arriba, poco abajo */
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap; /* Para que en el celu se pongan uno abajo del otro */
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-content h3, .footer-content h4 {
+    margin-bottom: 20px;
+    color: #fff;
+}
+
+.footer-content p, .footer-content a {
+    color: #bbb; /* Gris clarito para que no canse la vista */
+    font-size: 0.9rem;
+}
+
+.footer-links ul li {
+    margin-bottom: 10px;
+}
+
+.footer-links a:hover {
+    color: white; /* Brilla cuando pasás el mouse */
+}
+
+.footer-bottom {
+    border-top: 1px solid #333; /* Una línea sutil divisoria */
+    padding-top: 20px;
+    text-align: center;
+    font-size: 0.8rem;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+.listings-section {
+    scroll-margin-top: 80px; /* Esto le da un "aire" arriba para que no pegue contra el techo */
+}
+
+/* --- ESTO ES LO QUE FALTABA (La base del Modal) --- */
+.modal {
+    display: none;        /* Empieza escondido */
+    position: fixed;      /* Flota sobre la pantalla */
+    z-index: 1000;        /* Por encima de todo */
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* Fondo oscuro */
+    backdrop-filter: blur(5px);           /* Efecto desenfoque */
+}
+
+/* --- El diseño de la cajita (Con Flexbox para las 2 columnas) --- */
+.modal-content {
+    background-color: #fff;
+    margin: 5% auto;
+    width: 90%;
+    max-width: 800px;     /* Lo hice un toque más ancho para que luzca el split */
+    border-radius: 15px;
+    overflow: hidden;
+    position: relative;
+    display: flex;        /* Pone imagen y texto uno al lado del otro */
+    align-items: stretch; /* Hace que ambos ocupen el mismo alto */
+    animation: slideDown 0.4s ease;
+}
+
+#modalImg {
+    width: 50%;           /* Mitad izquierda */
+    object-fit: cover;    /* Evita que la foto se deforme */
+    min-height: 400px;    /* Asegura un buen tamaño */
+}
+
+.modal-info {
+    width: 50%;           /* Mitad derecha */
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center; /* Centra el contenido verticalmente */
+    align-items: center;     /* Centra el contenido horizontalmente */
+    text-align: center;
+    gap: 20px;
+}
+
+/* Botón de cerrar (X) */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 35px;
+    color: #333; /* Color oscuro si la caja es blanca */
+    cursor: pointer;
+    z-index: 1010;
+}
+
+/* Estilo del botón dentro del modal */
+.btn-primary {
+    background-color: #1a1a1a; /* Un negro elegante */
+    color: white;
+    padding: 12px 25px;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease; /* Para que el cambio de color sea suave */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    width: 100%; /* Para que ocupe el ancho del contenedor de texto */
+    max-width: 250px;
+}
+
+/* Efecto cuando pasas el mouse por encima */
+.btn-primary:hover {
+    background-color: #444; /* Se aclara un poquito */
+    transform: translateY(-2px); /* Sube un pelín, da sensación de click */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2); /* Sombrita elegante */
+}
+
+/* Efecto cuando lo apretás */
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+/* Animación de entrada */
+@keyframes slideDown {
+    from { transform: translateY(-50px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+
+/*******************************************************
+   MEDIA QUERIES (Haciéndolo Responsivo)
+*******************************************************/
+
+/* 1. Ajustes para Tablets y Laptops Chicas (menos de 1024px) */
+@media (max-width: 1024px) {
+    .hero-content h1 {
+        font-size: 2.5rem; /* Un poco más chico para la tablet */
+    }
+    
+    .hero-content p {
+        font-size: 1rem;
+    }
+}
+
+/* 2. Ajustes para Celulares (menos de 768px, como el iPhone 12 Pro) */
+@media (max-width: 768px) {
+    .hero-split {
+        height: auto; /* Para que la caja se estire hacia abajo y no esté obligada a medir 100vh */
+        padding-top: 120px; /* Para darle espacio al Navbar flotante que está arriba */
+    }
+
+    .hero-content {
+        padding: 50px 5%; /* Más espacio a los costados para que no choque el texto */
+        text-align: center; /* ¡CLAVE! Centramos el texto para que quede mejor en celu */
+        align-items: center; /* Centra el botón también */
+        justify-content: flex-start; /* El centrado vertical ya no lo necesitamos acá, queremos que el texto suba */
+    }
+
+    .hero-content h1 {
+        font-size: 2rem; /* Achicamos un poco más el título para que no ocupe toda la pantalla */
+        margin-bottom: 15px;
+    }
+
+    .hero-content p {
+        font-size: 0.95rem;
+        margin-bottom: 25px;
+    }
+
+    .hero-image {
+        height: 350px; /* Le damos un alto fijo a la imagen para que no desaparezca, pero que no sea gigante */
+        min-width: 100%;
+    }
+
+    /* Ajuste para el Navbar en Celu */
+    nav {
+        flex-direction: column; /* Ponemos el logo arriba y los links abajo */
+        padding: 20px 5%;
+        gap: 10px;
+    }
+
+    .nav-links {
+        gap: 15px; /* Reducimos la separación entre los links */
+        justify-content: center; /* Centramos los links */
+        width: 100%;
+    }
+    
+    .nav-links a, .logo a {
+        font-size: 0.9rem; /* Un toque más chica la letra */
+        color: white; /* Hacemos los links blancos para que se vean sobre la foto */
+        text-shadow: 1px 1px 2px rgba(0,0,0,0.5); /* Agregamos sombra al texto para que resalte */
+    }
+}
+
+@media (max-width: 768px) {
+    /* ... tus estilos de celular anteriores ... */
+
+    .modal-content {
+        flex-direction: column; /* Forzamos una columna en el celu */
+    }
+
+    #modalImg {
+        width: 100%; /* La foto ocupa todo el ancho */
+        height: 250px; /* Le damos una altura fija */
+    }
+
+    .modal-info {
+        width: 100%; /* El texto ocupa todo el ancho abajo */
+    }
+}

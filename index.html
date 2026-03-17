@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NYC Living - Tiago Cambiaso</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <nav>
+        <div class="logo">
+            <a href="#">NYC Living</a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="#">Rentals</a></li>
+            <li><a href="#">Neighborhoods</a></li>
+            <li><a href="#">About Us</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero-split">
+            <div class="hero-content">
+                <h1>Find Your Perfect NYC Apartment</h1>
+                <p>
+                    Discover the best rentals in New York City. From cozy studios to
+                    spacious lofts, we have something for everyone.
+                </p>
+                <a href="#listings" class="cta-button">Browse Listings</a>
+            </div>
+            <div class="hero-image"></div>
+        </section>
+
+        <section id="listings" class="listings-section">
+            <h2>Available Listings</h2>
+            <div class="listings-grid">
+                
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://picsum.photos/400/300?random=1');"></div>
+                    <div class="card-info">
+                        <h3>Loft in Soho</h3>
+                        <p>2 Bed | 1 Bath</p>
+                        <span class="price">$3,500/mo</span>
+                        <button class="cta-button" onclick="openModal('Loft in Soho', 'https://picsum.photos/400/300?random=1')">View Details</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://picsum.photos/400/300?random=2');"></div>
+                    <div class="card-info">
+                        <h3>Upper East Side Suite</h3>
+                        <p>1 Bed | 1 Bath</p>
+                        <span class="price">$2,800/mo</span>
+                        <button class="cta-button" onclick="openModal('Upper East Side Suite', 'https://picsum.photos/400/300?random=2')">View Details</button>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <div class="card-img" style="background-image: url('https://picsum.photos/400/300?random=3');"></div>
+                    <div class="card-info">
+                        <h3>Brooklyn Heights Studio</h3>
+                        <p>Studio | 1 Bath</p>
+                        <span class="price">$2,200/mo</span>
+                        <button class="cta-button" onclick="openModal('Brooklyn Heights Studio', 'https://picsum.photos/400/300?random=3')">View Details</button>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">
+                <h3>NYC Living</h3>
+                <p>Your dream home in the city that never sleeps.</p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">Rentals</a></li>
+                    <li><a href="#">Neighborhoods</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-contact">
+                <h4>Contact</h4>
+                <p>5th Ave, New York, NY 10001</p>
+                <p>+1 212-555-0199</p>
+                <p>info@nycliving.com</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2026 NYC Living. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <div id="propertyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <img id="modalImg" src="" alt="Property Image" />
+            <div class="modal-info">
+                <h2 id="modalTitle">Nombre del Depto</h2>
+                <p id="modalDesc">Beautiful property in the heart of New York City. Fully furnished and ready to move in.</p>
+                <button class="btn-primary">Contact Agent</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
